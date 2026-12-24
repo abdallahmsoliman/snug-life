@@ -1,0 +1,13 @@
+const { test, assert, load, Snug, PARTS, shape, near, make, bad, rod, BOXES, closed } = require("./help.js");
+
+test("the screw holes in the print are exactly under the holes of the board", async () => {
+  const M = await load(); for (const id of ["uno", "pi", "pico", "mpu"]) for (const turn of [0, 1, 2, 3]) { const { tray, box } = Snug.build(make({ part: id, turn }), M), o = box.all[0], top = o.stand; for (const h of o.s.holes) { const [x, y] = Snug.at(o.m, h.x, h.y, 0), p = Snug.post(h).pilot; assert.ok(rod(M, p - 0.1, x, y, 0, top + 1).intersect(tray).volume() < 1e-6, `${id} hole is free`); const ring = rod(M, p + 1.2, x, y, top - 1, top - 0.1).subtract(rod(M, p + 0.1, x, y, top - 1.1, top)); near(ring.intersect(tray).volume(), ring.volume(), 0.02, `${id} post around the hole`); assert.ok(rod(M, 2, x, y, -1.95, -1.3).intersect(tray).volume() > 1.9, "the floor stays closed"); } }
+});
+test("a plug can go in from outside", async () => {
+  const M = await load(); for (const id of ["uno", "nano", "pico", "pi"]) for (const turn of [0, 1, 2, 3]) { const m = Snug.build(make({ part: id, turn }), M); assert.ok(m.holes.length >= 1); for (const h of m.holes) { const [k, wall, sign] = { left: [0, 0, -1], right: [0, m.box.W, 1], front: [1, 0, -1], back: [1, m.box.L, 1] }[h.side], [w, t] = h.through ? [h.port.w, h.port.h] : h.port.plug, size = k ? [w, 3, t] : [3, w, t], mid = k ? [h.u, wall + sign * 1.2, h.v] : [wall + sign * 1.2, h.u, h.v]; assert.ok(M.Manifold.cube(size, true).translate(mid).intersect(m.tray).volume() < 0.01, `${id} ${h.port.name} ${turn}`); } }
+});
+test("every part can go in from above, and the lid closes the openings", async () => {
+  const M = await load(); for (const l of BOXES) { const d = Snug.tidy(make(...l)), m = Snug.build(d, M); assert.ok(!Snug.check(d, m).some((c) => /from above/.test(c.text)), l.map((x) => x.part || x).join()); assert.ok(m.lid.intersect(m.tray).volume() < 0.05, "the lid and the box do not share a place"); }
+  const m = Snug.build(make("hc"), M), h = m.holes[0], over = M.Manifold.cube([4, 1, 1], true).translate([h.u, -1, (h.v + h.d / 2 + m.box.H) / 2 + 0.5]); assert.ok(h.open); assert.equal(over.intersect(m.tray).volume(), 0); near(over.intersect(m.lid).volume(), 4, 0.05);
+});
+test("building again and again does not fill the memory", async () => { const M = await load(), d = Snug.tidy(make("uno", "hc", "nine", "led")), run = (n) => { for (let i = 0; i < n; i++) { const m = Snug.build(d, M); Snug.check(d, m); m.free(); } return process.memoryUsage().rss / 1e6; }; const a = run(12), b = run(25); assert.ok(b - a < 40, `${Math.round(b - a)} MB more after 25 boxes`); });

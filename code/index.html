@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snug Life: a box that really fits</title>
+<meta name="description" content="Put your Arduino, sensors and battery together in 3D. Snug Life makes the box around them, checks if everything fits, and gives you the files for the 3D printer.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="language.js"></script><script src="arabic.js"></script>
+</head>
+<body>
+<header><a class="name" href="#"><img src="../assets/icon.svg" alt="" width="38" height="38">Snug Life</a><input id="title" aria-label="Name of the box" maxlength="60"><div class="tools"><button id="undo" type="button" class="plain" title="Back">↶</button><button id="redo" type="button" class="plain" title="Forward">↷</button><button id="tidy" type="button" class="plain">Tidy up</button><button id="build" type="button">Build it</button></div><nav aria-label="Main"></nav></header>
+<main>
+<aside id="shelf" aria-label="Parts"></aside>
+<section id="bench"><canvas id="view" tabindex="0" aria-label="The box in 3D"></canvas><div class="views" role="group" aria-label="View"><button type="button" data-look="open">Open</button><button type="button" data-look="glass">See inside</button><button type="button" data-look="shut">Closed</button><i></i><button type="button" data-cam="home">Start view</button><button type="button" data-cam="top">Top</button><button type="button" data-cam="front">Front</button></div><p id="size" role="status"></p><p id="wait">Loading the 3D bench…</p></section>
+<aside id="side"><div id="verdict" role="status"></div><div id="part"></div><details id="settings"><summary>The box and my printer</summary><div id="set"></div></details><p class="buttons"><button id="save" type="button" class="plain">Save a copy</button><label class="button plain" for="open">Open a copy</label><input id="open" type="file" accept=".json,application/json" class="hide"><button id="fresh" type="button" class="plain">New box</button></p><p id="said" role="status"></p><p class="small">Made by <a href="https://edrosoli.github.io/">Abdallah Soliman</a>. Built on <a href="https://threejs.org">three.js</a> and <a href="https://github.com/elalish/manifold">Manifold</a>.</p></aside>
+</main>
+<dialog id="plan" aria-labelledby="plantitle"><div id="paper"></div></dialog>
+<script src="lib.js"></script>
+<script src="parts.js"></script>
+<script src="box.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

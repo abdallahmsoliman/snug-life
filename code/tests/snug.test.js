@@ -1,0 +1,20 @@
+const { test, assert, load, Snug, PARTS, shape, near, make, bad, rod, BOXES, closed } = require("./help.js");
+
+test("the holes of the boards are where the makers put them", () => {
+  const holes = (id) => { const s = shape({ part: id }); return s.holes.map((h) => [h.x + s.w / 2, h.y + s.l / 2].map((v) => +v.toFixed(2)).join()).sort(); };
+  assert.deepEqual(holes("uno"), ["13.97,2.54", "15.24,50.8", "66.04,35.56", "66.04,7.62"]); assert.deepEqual(holes("pi"), ["3.5,3.5", "3.5,52.5", "61.5,3.5", "61.5,52.5"]);
+  assert.deepEqual(holes("pico"), ["2,16.2", "2,4.8", "49,16.2", "49,4.8"]); assert.deepEqual(holes("mpu"), ["2.54,15.24", "2.54,2.54", "22.86,15.24", "22.86,2.54"]); assert.deepEqual(holes("oled"), ["2.54,2.54", "2.54,29.21", "26.67,2.54", "26.67,29.21"]);
+});
+test("mistakes are found", async () => {
+  const M = await load(); assert.match(bad(make({ part: "uno", x: 0 }, { part: "nine", x: 10 }), M).join(), /in the same place/); assert.match(bad(make({ part: "uno", x: 0 }, { part: "own", x: -60 }), M).join(), /cannot reach the wall/); assert.match(bad(make({ part: "led", on: "front", x: 0, up: 0 }, { part: "led", on: "front", x: 3, up: 0 }), M).join(), /touch each other/);
+  const big = Snug.clean({ set: { bed: 100 }, items: [{ part: "pi" }, { part: "uno", x: 100 }] }); assert.match(bad(big, M).join(), /your printer has 100/); const care = (d) => Snug.check(d, Snug.build(d, M)).map((c) => c.text).join(); assert.match(care(Snug.clean({ items: [{ part: "hc" }] })), /Measure your/); assert.doesNotMatch(care(make("hc")), /Measure your/); assert.match(care(make("driver")), /gets hot/); assert.equal(Snug.check(make(), Snug.build(make(), M))[0].text, "The box is empty. Add a part.");
+});
+test("my own sizes change the box", async () => {
+  const M = await load(), eye = (d, far) => { const m = Snug.build(make({ part: "hc", sizes: { d, far } }), M); return m.holes.map((h) => [h.d, h.u]); }; const a = eye(16, 26), b = eye(17, 24); near(a[0][0], 17); near(b[0][0], 18); near(Math.abs(a[0][1] - a[1][1]), 26); near(Math.abs(b[0][1] - b[1][1]), 24);
+  const W = (w) => Snug.layout(make({ part: "own", sizes: { w } })).W; near(W(80) - W(50), 30); assert.equal(shape({ part: "hc", sizes: { w: 9999 } }).w, 52); assert.equal(shape({ part: "hc", sizes: { w: "x" } }).w, 45);
+});
+test("a bigger gap for the printer makes more room", async () => { const M = await load(), v = (gap) => Snug.build(Snug.clean({ set: { gap }, items: [{ part: "nano" }] }), M).holes[0].w; near(v(0.5) - v(0.25), 0.5); });
+test("the test piece is small and has the same holes", async () => { const M = await load(), d = Snug.tidy(make("uno", "hc")), m = Snug.build(d, M); assert.ok(m.test.volume() < m.tray.volume() * 0.75 && m.test.volume() > 500); near(m.test.subtract(m.tray).volume(), 0, 0.01); assert.ok(closed(Snug.stl(m.test))); });
+test("a turned part keeps its size, and tidy never loses a part", () => { const s = (turn) => { const b = Snug.layout(make({ part: "own", turn, sizes: { w: 60, l: 20 } })); return [b.W, b.L]; }; near(s(0)[0], s(1)[1]); near(s(0)[1], s(1)[0]); for (const l of BOXES) assert.equal(Snug.tidy(make(...l)).items.length, l.length); });
+test("strange files become safe values", () => { const d = Snug.clean({ name: "x".repeat(99), set: { wall: 900, gap: "a", room: [1e9] }, items: [{ part: "constructor" }, { part: "uno", x: "far", turn: 7, on: "moon", id: "<b>" }, null, { part: "led", id: "b" }] }); assert.deepEqual([d.name.length, d.set.wall, d.set.gap, d.set.room, d.items.length, d.items[0].x, d.items[0].turn, d.items[0].on], [60, 5, 0.25, [150, 0, 0], 2, 0, 3, "floor"]); assert.notEqual(d.items[0].id, d.items[1].id); assert.deepEqual(Snug.clean(null).items, []); });
+test("the screws are never longer than their holes", async () => { const M = await load(); for (const id of ["uno", "pi", "pico", "mpu"]) for (const floor of [1.2, 2, 5]) { const m = Snug.build(Snug.clean({ set: { floor }, items: [{ part: id }] }), M), o = m.box.all[0], n = +/× (\d+) mm/.exec(Object.keys(m.screws)[0])[1]; assert.ok(n >= 4 && n - o.s.t < o.stand + floor - 0.8 + 0.01, `${id} ${floor} ${n}`); } });

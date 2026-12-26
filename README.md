@@ -1,6 +1,6 @@
 # Snug Life
 
-[![Tests](https://github.com/EdroSoli/snug-life/actions/workflows/tests.yml/badge.svg)](https://github.com/EdroSoli/snug-life/actions/workflows/tests.yml)
+[![Tests](https://github.com/abdallahmsoliman/snug-life/actions/workflows/tests.yml/badge.svg)](https://github.com/abdallahmsoliman/snug-life/actions/workflows/tests.yml)
 
 **For people who build with electronics, and need a box that really fits.**
 
@@ -104,4 +104,4 @@ No box was printed yet, so print the small test piece first. The holes of seven 
 
 MIT, see [LICENSE](LICENSE). The two libraries keep their own licences.
 
-Made by [Abdallah Soliman](https://edrosoli.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)
+Made by [Abdallah Soliman](https://abdallahmsoliman.github.io/) · [LinkedIn](https://www.linkedin.com/in/abdallah392)

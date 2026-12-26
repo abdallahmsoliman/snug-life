@@ -1,5 +1,5 @@
 // Small helpers for the tests.
-const test = require("node:test"), assert = require("node:assert"), load = require("./load.js"), Snug = require("../box.js"), { PARTS, shape } = require("../parts.js");
+const test = require("node:test"), assert = require("node:assert"), load = require("./load.js"), Snug = require("../code/box.js"), { PARTS, shape } = require("../code/parts.js");
 const near = (a, b, e = 0.02, t = "") => assert.ok(Math.abs(a - b) <= e, `${t} ${a} is not ${b}`), make = (...items) => Snug.clean({ items: items.map((i) => ({ mine: true, ...(typeof i === "string" ? { part: i } : i) })) });
 const bad = (d, M) => Snug.check(d, Snug.build(d, M)).filter((c) => c.level === "bad").map((c) => c.text), rod = (M, d, x, y, z0, z1) => M.Manifold.cylinder(z1 - z0, d / 2, d / 2, 32).translate([x, y, z0]);
 const BOXES = [["uno", "hc", "nine", "led"], ["nano", "mpu", "oled", "button", "cable"], ["pico", "tof", "driver"], ["pi", "oled", "led", "cable"], ["nano", "hc", { part: "tof", on: "left" }, "nine", "button"], ["uno", "mpu", "driver", { part: "hc", on: "right" }, "cable"], ["own", "own", "pico", "oled"], ["uno", "nano", "pico"]];

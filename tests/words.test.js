@@ -1,5 +1,5 @@
-const { test, assert, load, Snug, PARTS, make, BOXES } = require("./help.js"), fs = require("node:fs"), path = require("node:path"), Language = require("../language.js"); require("../arabic.js");
-const file = (n) => fs.readFileSync(path.join(__dirname, "..", n), "utf8"), arabic = (t) => { const a = Language.find(t); assert.ok(a != null, "no Arabic for: " + t); if (!/^(USB|Snug Life)$/.test(t)) assert.match(a, /[\u0600-\u06ff]/, t); assert.doesNotMatch(a, /undefined|null/); };
+const { test, assert, load, Snug, PARTS, make, BOXES } = require("./help.js"), fs = require("node:fs"), path = require("node:path"), Language = require("../code/language.js"); require("../code/arabic.js");
+const file = (n) => fs.readFileSync(path.join(__dirname, "../code", n), "utf8"), arabic = (t) => { const a = Language.find(t); assert.ok(a != null, "no Arabic for: " + t); if (!/^(USB|Snug Life)$/.test(t)) assert.match(a, /[\u0600-\u06ff]/, t); assert.doesNotMatch(a, /undefined|null/); };
 test("every word of the parts has Arabic", () => { for (const p of Object.values(PARTS)) for (const t of [p.name, p.group, ...p.sizes.map((s) => s.name), ...(p.doc ? [p.doc[0]] : [])]) arabic(t); });
 test("every sentence on the page has Arabic", () => { for (const [, t] of file("index.html").matchAll(/<(?:button|summary|label|p|title)[^>]*>([^<]*[A-Za-z]{3}[^<]*)</g)) if (!/^Made by/.test(t)) arabic(t); for (const m of file("app.js").matchAll(/"([A-Z][a-z]+(?:[ ,.'?][^"`${}<>]*)[.?a-z])"/g)) if (/ /.test(m[1])) arabic(m[1]); });
 test("every message of the fit check has Arabic", async () => {

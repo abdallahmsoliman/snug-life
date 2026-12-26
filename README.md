@@ -6,7 +6,7 @@
 
 ![An open box with an Arduino, a distance sensor and a battery](assets/home.png)
 
-**Status:** Working software, not online yet.
+**Status:** Online. [Try it live](https://abdallahmsoliman.github.io/snug-life/)
 
 **Built with:** JavaScript, HTML, CSS, three.js, Manifold
 
@@ -26,11 +26,19 @@ Pick your Arduino, sensors and battery. Snug Life puts a box around them, checks
 
 ## Start it
 
-Download the project and open `code/index.html` in your browser. You need nothing else.
+[Open it online](https://abdallahmsoliman.github.io/snug-life/), or download the project and open `code/index.html` in your browser. You need nothing else.
 
 ![The same box, and you can see through the walls](assets/inside.png)
 
 ![A drawing from above with the sizes and a table of openings](assets/drawing.png)
+
+## In this repository
+
+| Folder | What is inside |
+|---|---|
+| [code](code/) | The app |
+| [tests](tests/) | The automatic tests |
+| [assets](assets/) | The pictures |
 
 ## Built on
 
@@ -52,7 +60,6 @@ The idea, the design, the box maker and the fit checks are mine.
 To run the tests yourself:
 
 ```
-cd code
 node --test
 ```
 
@@ -80,7 +87,7 @@ No box was printed yet, so print the small test piece first. The holes of seven 
 | `code/box.js` | makes the box and checks it |
 | `code/lib.js`, `code/lib-licenses.txt` | three.js and Manifold |
 | `code/language.js`, `code/arabic.js` | the Arabic version |
-| `code/tests/` | tests |
+| `tests/` | tests |
 
 </details>
 

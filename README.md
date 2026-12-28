@@ -19,7 +19,7 @@ Pick your Arduino, sensors and battery. Snug Life puts a box around them, checks
 - Click a part, and the box grows around it
 - Pull parts to another place, like in a simple 3D toy
 - See at once if two parts touch or a plug cannot reach the wall
-- Type the sizes of your own part
+- Type the sizes of your own part, and add a photo of it
 - Print a small test piece before the big box
 - Get a drawing in mm, a list of screws and the print files
 - Use it in English or in Arabic
@@ -49,7 +49,7 @@ Pick your Arduino, sensors and battery. Snug Life puts a box around them, checks
 
 Both are in `code/lib.js`, and their licences are in `code/lib-licenses.txt`. Tinkercad gave me the idea that 3D can be this simple. No code comes from it.
 
-The sizes of the boards come from their makers: [Arduino UNO R3](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf), [Arduino Nano](https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf), [Raspberry Pi Pico](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf), [Raspberry Pi 4](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf), [MPU6050 board of Adafruit](https://github.com/adafruit/Adafruit-MPU6050-PCB), [VL53L0X board of Adafruit](https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB), [OLED 0.96 board of Adafruit](https://github.com/adafruit/Adafruit-128x64-Monochrome-OLED-PCB).
+The sizes of the boards come from their makers: [Arduino UNO R3](https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf), [Arduino Nano](https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf), [Raspberry Pi Pico](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf), [Raspberry Pi 4](https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf), [Raspberry Pi 5](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf), [ESP32-DevKitC](https://docs.espressif.com/projects/esp-idf/en/v5.2.2/esp32/hw-reference/esp32/get-started-devkitc.html#board-dimensions), [MPU6050 board of Adafruit](https://github.com/adafruit/Adafruit-MPU6050-PCB), [VL53L0X board of Adafruit](https://github.com/adafruit/Adafruit-VL53L0X-ToF-Distance-Sensor-PCB), [OLED 0.96 board of Adafruit](https://github.com/adafruit/Adafruit-128x64-Monochrome-OLED-PCB).
 
 The idea, the design, the box maker and the fit checks are mine.
 
@@ -65,7 +65,7 @@ node --test
 
 ## What is missing
 
-No box was printed yet, so print the small test piece first. The holes of seven boards come from the makers' drawings, but for cheap parts you must measure yours. The heights of some sockets are typical values. It does not check wires or strength.
+No box was printed yet, so print the small test piece first. The holes of eight boards come from the makers' drawings, but for cheap parts you must measure yours. The heights of some sockets are typical values. The Raspberry Pi 5 has no opening for its power button. It does not check wires or strength.
 
 <details>
 <summary><b>More details</b></summary>
